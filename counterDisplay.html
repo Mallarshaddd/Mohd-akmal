@@ -1,0 +1,27 @@
+<h1>Website Visitor Counter Slebew</h1>
+<h2 id="counterDisplay">0</h2>
+<button id="visitButton">Simulate New Visitor</button>
+
+<!-- JAVASCRIPT CODE GOES HERE -->
+<script>
+  // 1. Load saved count from browser memory, or start at 0
+  let visitorCount = Number(localStorage.getItem("savedCount")) || 0;
+</script>
+
+ // 2. Find the HTML display element
+const counterDisplay = document.getElementById("counterDisplay");
+const visitButton = document.getElementById("visitButton");
+
+ // 3. Display the starting count on the screen immediately
+counterDisplay.textContent = visitorCount;
+
+ // 4. Update the count whenever the button is clicked
+visitButton.addEventListener("click", function() {
+    visitorCount++;
+    counterDisplay.textContent = visitorCount;
+
+    // Save the new number so it stays even if you refresh!
+    localStorage.setItem("savedCount", visitorCount);
+});
+</script>
+</body>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epul | Personal Portfolio</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --panel-light: #24334b;
+            --accent: #38bdf8;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --border: #334155;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(17, 24, 39, .95);
+            backdrop-filter: blur(10px);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .95rem;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero {
+            min-height: 76vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e3a5f 0%, var(--bg) 60%);
+        }
+
+	.profile-img {
+   	    width: 180px;
+            height: 180px;
+   	    object-fit: cover;
+  	    border-radius: 50%;
+  	    border: 4px solid var(--accent);
+ 	    margin-bottom: 25px;
+   	    box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+	}
+        .eyebrow {
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: .85rem;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 4.8rem);
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--accent);
+            color: #082f49;
+            padding: 12px 25px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform .2s, background .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background: #7dd3fc;
+        }
+
+        section {
+            padding: 72px 7%;
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            color: var(--accent);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p { color: var(--muted); }
+
+        .intro {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--panel-light), var(--panel));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+
+        .card p, .card li { color: var(--muted); }
+
+        .card ul { padding-left: 20px; }
+
+        .detail-list {
+            list-style: none;
+            padding: 0 !important;
+        }
+
+        .detail-list li { margin: 8px 0; }
+
+        .detail-list strong { color: var(--text); }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .tag {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 25px;
+        }
+
+        .closing {
+            text-align: center;
+            background: #111c30;
+        }
+
+        .closing p {
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 24px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 15px;
+            background: #111827;
+            color: #94a3b8;
+            border-top: 1px solid var(--border);
+        }
+
+        footer span { color: var(--accent); }
+
+	.hobby-img {
+           width: 100%;
+           height: 180px;
+           object-fit: cover;
+           border-radius: 12px;
+           margin-bottom: 15px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                padding: 16px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a { font-size: .85rem; }
+
+            section { padding: 55px 5%; }
+
+            .hero { min-height: 68vh; }
+        }
+
+
+/* MUSIC PLAYER */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 280px;
+    padding: 16px;
+    background: rgba(30, 41, 59, 0.96);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(56, 189, 248, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.music-icon {
+    width: 43px;
+    height: 43px;
+    background: #38bdf8;
+    color: #082f49;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.music-details {
+    min-width: 0;
+}
+
+.music-details h4 {
+    color: #f8fafc;
+    font-size: 14px;
+}
+
+.music-details p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.music-controls button {
+    border: none;
+    cursor: pointer;
+    color: #38bdf8;
+    background: transparent;
+    font-size: 21px;
+}
+
+.music-controls .play-btn {
+    background: #38bdf8;
+    color: #082f49;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.music-controls button:hover {
+    opacity: 0.7;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.volume-control input {
+    width: 100%;
+    accent-color: #38bdf8;
+}
+
+@media (max-width: 500px) {
+    .music-player {
+        width: 245px;
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">EPUL.</div>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#career">Career</a>
+            <a href="#personality">Personality</a>
+            <a href="#preferences">Preferences</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero" id="home">
+	
+	 <img src="saipulsadboy.JPEG"
+         alt="Profile Picture Epul"
+         class="profile-img">
+	
+            <div class="eyebrow">Personal Portfolio</div>
+
+            <h1>Hello, I'm <span>Epul</span></h1>
+
+            <p>
+                Welcome to my personal portfolio. I am an Information Management student
+                who enjoys technology, teamwork, learning new things, and developing
+                myself for the future.
+            </p>
+
+            <a href="#about" class="button">Discover More</a>
+        </div>
+
+        <section id="about">
+            <div class="section-heading">
+                <h2>About Me</h2>
+                <p>A little introduction about myself</p>
+            </div>
+
+            <p class="intro">
+                My name is Mohamad Syaiful Basri Bin Darhan, also known as Epul.
+                I am a 20-year-old Malaysian student from Kuching, Sarawak.
+                I am currently studying Diploma in Information Management at
+                UiTM Sarawak, Kampus Samarahan.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Personal Details</h3>
+
+                    <ul class="detail-list">
+                        <li><strong>Name:</strong> Mohamad Syaiful Basri Bin Darhan</li>
+                        <li><strong>Nickname:</strong> Epul</li>
+                        <li><strong>Age:</strong> 20 years old</li>
+                        <li><strong>Nationality:</strong> Malaysian</li>
+                        <li><strong>Height:</strong> 165+ cm</li>
+                        <li><strong>Hometown:</strong> Kuching, Sarawak</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Education</h3>
+
+                    <ul class="detail-list">
+                        <li><strong>University:</strong> UiTM</li>
+                        <li><strong>Campus:</strong> UiTM Sarawak, Kampus Samarahan</li>
+                        <li><strong>Faculty:</strong> Faculty of Information Science</li>
+                        <li><strong>Course:</strong> Diploma in Information Management</li>
+                        <li><strong>Current Semester:</strong> Semester 5</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-heading">
+                <h2>My Skills</h2>
+                <p>Skills I use and continue to develop</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Communication</h3>
+                    <p>Good communication and interpersonal skills.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Teamwork</h3>
+                    <p>Able to work and cooperate with others.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Time Management</h3>
+                    <p>Organized and responsible in managing tasks and time.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Problem Solving</h3>
+                    <p>Able to identify problems and find solutions.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Basic ICT Troubleshooting</h3>
+                    <p>Basic knowledge of ICT troubleshooting.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Computer Knowledge</h3>
+                    <p>Basic knowledge of computer hardware and software.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="hobbies">
+            <div class="section-heading">
+                <h2>Sports &amp; Hobbies</h2>
+                <p>Things I enjoy during my free time</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+		    <h3> Snooker</h3>
+
+                    <img src="saipulsnooker.JPEG"
+                    alt="Snooker"
+                    class="hobby-img">
+
+                    <p>I enjoy playing Snooker and staying active.</p>
+
+                </article>
+
+                <article class="card">
+                    <h3> Hiking</h3>
+
+                     <img src="saipulhiking2.JPEG"
+                     alt="Hiking"
+                     class="hobby-img">
+
+                    <p>I enjoy to spend time with friends.</p>
+                </article>
+
+                <article class="card">
+                    <h3> Beach</h3>
+
+                <img src="saipulbeach2.JPG"
+                     alt="Beach"
+                     class="hobby-img">
+
+                    <p>I enjoy the view of sunset on my free time.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="career">
+            <div class="section-heading">
+                <h2>Career &amp; Ambition</h2>
+                <p>My career interests for the future</p>
+            </div>
+
+            <p class="intro">
+                I am interested in career opportunities in the government,
+                education, administration, information management, and technology sectors.
+                I aim to continue learning and contribute through responsible work.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Government Sector</h3>
+                    <ul>
+                        <li>Government Administration Officer</li>
+                        <li>Information Management Officer</li>
+                        <li>Assistant Information Officer</li>
+                        <li>Records Management Officer</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Administration &amp; Education</h3>
+                    <ul>
+                        <li>Library Assistant</li>
+                        <li>Records Centre Officer</li>
+                        <li>Administrative Assistant</li>
+                        <li>Education Administrative Officer</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Technology</h3>
+                    <ul>
+                        <li>IT Support Assistant</li>
+                        <li>Information Technology Officer</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="personality">
+            <div class="section-heading">
+                <h2>My Personality</h2>
+                <p>Values that guide the way I learn and work</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Friendly</h3>
+                    <p>Friendly and approachable to everyone.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Responsible</h3>
+                    <p>Responsible and disciplined in completing tasks.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Active</h3>
+                    <p>Active, energetic, and confident.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Good Communicator</h3>
+                    <p>Have good communication skills.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Team-Oriented</h3>
+                    <p>Enjoy working together and supporting others.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Creative &amp; Proactive</h3>
+                    <p>Creative, proactive, and ready to take initiative.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Goal-Oriented</h3>
+                    <p>Ambitious, goal-driven, and always willing to learn new things.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="preferences">
+            <div class="section-heading">
+                <h2>My Preferences</h2>
+                <p>My preferred ways of communicating, learning, and working</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Language &amp; Communication</h3>
+
+                    <ul class="detail-list">
+                        <li><strong>Preferred Language:</strong> Bahasa Melayu</li>
+                        <li><strong>Preferred English:</strong> English</li>
+                        <li><strong>Communication Style:</strong> Casual, friendly, and natural</li>
+                        <li><strong>Writing Style:</strong> Short, clear, and straightforward</li>
+                        <li><strong>Preferred Tone:</strong> Friendly, relaxed, and respectful</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Learning &amp; Working</h3>
+
+                    <ul class="detail-list">
+                        <li><strong>Learning Style:</strong> Step-by-step and practical explanations</li>
+                        <li><strong>Working Environment:</strong> Teamwork and collaborative environment</li>
+                        <li><strong>Work Preference:</strong> Organized, flexible, and responsible</li>
+                        <li><strong>Personal Development:</strong> Always open to learning new skills</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Career Environment</h3>
+                    <p>Interested in working in the government and education sectors.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="closing" id="contact">
+            <div class="section-heading">
+                <h2>Thank You!</h2>
+            </div>
+
+            <p>
+                Thank you for visiting my personal portfolio. I believe in continuous
+                learning, teamwork, and personal growth.
+            </p>
+
+            <a href="#home" class="button">Back to Top</a>
+
+            <div class="tag-list">
+                <span class="tag">Epul</span>
+                <span class="tag">Information Management</span>
+                <span class="tag">UiTM Sarawak</span>
+            </div>
+        </section>
+
+    </main>
+
+
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+
+    <div class="music-info">
+        <div class="music-icon">♫</div>
+
+        <div class="music-details">
+            <h4>Waiting For A Miracle</h4>
+            <p>Post Malone</p>
+        </div>
+    </div>
+
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <div class="music-controls">
+        <button class="play-btn"
+        onclick="toggleMusic()" id="play-button">
+            ▶
+        </button>
+    </div>
+
+    <div class="volume-control">
+        <span>🔊</span>
+        <input type="range" min="0" max="1"
+        step="0.01" value="0.5" id="volume-control">
+    </div>
+
+</div>
+
+
+    <footer>
+        <p>© 2026 Mohamad Akmal Arshad Bin Fadzly. All rights reserved.</p>
+        <p>Made with <span> </span> by Akmal</p>
+    </footer>
+
+    <script>
+
+<script>
+const audio = document.getElementById("audio-player");
+const playButton = document.getElementById("play-button");
+const volumeControl = document.getElementById("volume-control");
+
+// Masukkan nama fail lagu di sini
+audio.src = "./waitingforamiracle.mp3";
+
+audio.volume = 0.5;
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play()
+            .then(() => {
+                playButton.textContent = "⏸";
+            })
+            .catch(error => {
+                alert("Lagu tidak dapat dimainkan. Sila periksa fail MP3.");
+                console.log(error);
+            });
+    } else {
+        audio.pause();
+        playButton.textContent = "▶";
+    }
+}
+
+volumeControl.addEventListener("input", function() {
+    audio.volume = this.value;
+});
+
+audio.addEventListener("pause", function() {
+    playButton.textContent = "▶";
+});
+
+audio.addEventListener("play", function() {
+    playButton.textContent = "⏸";
+});
+</script>
+
+
+</body>
+</html>

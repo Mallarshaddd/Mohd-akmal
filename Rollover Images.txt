@@ -1,0 +1,16 @@
+<html>
+
+<head>
+
+<title>Rollover images</title>
+
+</head>
+
+<body>
+
+<a href="test.html" onmouseover="document.pic.src='a.gif'"
+onmouseout="document.pic.src='b.lpg'"><img src='a.gif' name='pic'></a>
+
+</body>
+
+</html>
